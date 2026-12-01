@@ -929,7 +929,10 @@
       root.querySelectorAll('.chip').forEach(b => b.onclick = () => { input.value = b.textContent; input.focus(); });
       $('f').onsubmit = e => { e.preventDefault(); startSession(input.value.trim(), false); };
       $('explore').onclick = () => startSession('', true);
-      $('skip').onclick = () => { showIntent = false; S.last = Date.now(); save(); render(); };
+      $('skip').onclick = () => {
+        try { sessionStorage.setItem('rota_tab_active', '1'); } catch (e) { }
+        showIntent = false; S.last = Date.now(); save(); render();
+      };
       input.addEventListener('keydown', e => {
         if (e.key === 'Escape') { showIntent = false; render(); return; }
         e.stopPropagation();
@@ -967,6 +970,7 @@
       stats: defaultStats()
     };
     showIntent = false; nudge = null; showPilot = false; expandedIdx = null; lastId = null;
+    try { sessionStorage.setItem('rota_tab_active', '1'); } catch (e) { }
     clearRadarBadges();
     save(); render();
     handleUrl(true);
@@ -1082,9 +1086,26 @@
   load().then(saved => {
     if (saved) S = { ...S, ...saved, stats: { ...defaultStats(), ...(saved.stats || {}) } };
     if (!Array.isArray(S.sassv) || S.sassv.length !== 10) S.sassv = Array(10).fill(null);
-    if ((!S.intent && !S.explore) || Date.now() - (S.last || 0) > SESSION_GAP) {
-      S.history = []; S.snoozeUntil = 0; S.explore = false; S.adaptiveDismissed = false; S.stats = defaultStats();
+
+    // YouTube kapatılıp yeniden açıldığında veya başka siteden dönüldüğünde taze niyet sor;
+    // aynı sekmede video/arama/F5 gezinmesinde oturumu kesintisiz koru.
+    let tabHasSession = false;
+    try { tabHasSession = sessionStorage.getItem('rota_tab_active') === '1'; } catch (e) { }
+    const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    const navType = navEntry ? navEntry.type : '';
+    const sameOriginRef = (document.referrer || '').startsWith(location.origin);
+    const isFreshVisit = !tabHasSession || (navType === 'navigate' && !sameOriginRef);
+
+    if (isFreshVisit || (!S.intent && !S.explore) || Date.now() - (S.last || 0) > SESSION_GAP) {
+      S.intent = '';
+      S.history = [];
+      S.snoozeUntil = 0;
+      S.explore = false;
+      S.collapsed = false;
+      S.adaptiveDismissed = false;
+      S.stats = defaultStats();
       showIntent = true;
+      save();
     } else {
       const h = S.history[S.history.length - 1];
       if (h && h.id === videoId()) { lastId = h.id; lastTitle = h.title; }
