@@ -1,8 +1,22 @@
 {
   "manifest_version": 3,
   "name": "Rota",
-  "version": "2.0.0",
-  "description": "Niyetini yaz, YouTube'da rotadan çıktığında Rota haber versin. Çok dilli dil modeli tarayıcında çalışır.",
+  "version": "2.2.2",
+  "description": "Ne için girdin, nerede çıktın? YouTube'da hedefinden saptığında seni nazikçe rotana döndüren, tamamen cihaz içi çalışan odak eklentisi.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Rota",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
   "permissions": ["storage", "offscreen"],
   "host_permissions": ["https://huggingface.co/*", "https://*.hf.co/*"],
   "background": { "service_worker": "background.js", "type": "module" },

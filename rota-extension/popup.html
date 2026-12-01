@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Rota</title>
+<style>
+  *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif}
+  body{margin:0;width:300px;background:#0B1220;color:#F8FAFC;padding:15px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+  .brand{display:flex;align-items:center;gap:8px}
+  .brand img{width:24px;height:24px;border-radius:6px}
+  .name{font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .badge{font-size:10.5px;font-weight:700;color:#5EEAD4;background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.3);padding:3px 8px;border-radius:999px}
+  .box{background:#111B2E;border:1px solid rgba(148,163,184,.16);border-radius:12px;padding:11px 12px;margin-bottom:11px}
+  .lbl{font-size:10.5px;color:#94A3B8;margin-bottom:3px}
+  .val{font-size:13.5px;font-weight:700;color:#F8FAFC;word-break:break-word}
+  .meta{display:flex;gap:10px;margin-top:8px;font-size:11.5px;color:#CBD5E1}
+  .meta b{color:#60A5FA}
+  .btn{display:block;width:100%;cursor:pointer;border:none;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;background:#2563EB;color:#fff;text-align:center;text-decoration:none;transition:background .15s}
+  .btn:hover{background:#1D4ED8}
+  .foot{margin-top:11px;padding-top:9px;border-top:1px solid rgba(148,163,184,.12);display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:#64748B}
+  .foot a{color:#5EEAD4;text-decoration:none;font-weight:700}
+  .foot a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="Rota">
+      <span class="name">Rota</span>
+    </div>
+    <span class="badge">%100 Cihaz İçi</span>
+  </div>
+  <div class="box">
+    <div class="lbl" id="status-lbl">Aktif YouTube Oturumu</div>
+    <div class="val" id="intent-val">Henüz aktif oturum yok</div>
+    <div class="meta" id="meta-row">YouTube'u açtığında Rota niyetini sorar.</div>
+  </div>
+  <button class="btn" id="open-yt">YouTube'u Aç</button>
+  <div class="foot">
+    <span>Kısayol: Alt+R</span>
+    <a href="https://www.yedam.org.tr/" target="_blank" rel="noopener noreferrer">Yeşilay YEDAM · 115</a>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

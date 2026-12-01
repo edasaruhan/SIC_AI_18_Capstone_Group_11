@@ -41,16 +41,17 @@ function load() {
 }
 
 async function embed(texts) {
+  const t0 = performance.now();
   const ex = await load();
   const out = [];
   for (const t of texts) {
     if (!cache.has(t)) {
-      const r = await ex(t, { pooling: 'mean', normalize: true });   // cümle vektörü (384 boyut)
+      const r = await ex(t, { pooling: 'mean', normalize: true }); // cümle vektörü (384 boyut)
       cache.set(t, Array.from(r.data));
     }
     out.push(cache.get(t));
   }
-  return out;
+  return { vectors: out, ms: Math.round(performance.now() - t0) };
 }
 
 chrome.runtime.onMessage.addListener((msg, _sender, send) => {
@@ -58,7 +59,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, send) => {
   if (msg.type === 'status') { send(status); return; }
   if (msg.type === 'warmup') { load().catch(() => { }); send(status); return; }
   if (msg.type === 'embed') {
-    embed(msg.texts).then(v => send({ vectors: v })).catch(e => send({ error: String(e && e.message || e) }));
+    embed(msg.texts).then(res => send(res)).catch(e => send({ error: String(e && e.message || e) }));
     return true;
   }
 });

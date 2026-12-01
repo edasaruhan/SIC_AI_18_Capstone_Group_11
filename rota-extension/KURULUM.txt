@@ -1,30 +1,26 @@
-ROTA 2.0 - Chrome eklentisi (Grup 11, Innovation Campus)
+ROTA 2.2 - Chrome / Opera Eklentisi
+Grup 11 · Samsung Innovation Campus × Yeşilay (Özgür Katıkol, Asya Güney, Deniz Baran Karagöz)
 
 KURULUM
-1. Eski Rota eklentisi yüklüyse chrome://extensions sayfasından kaldır.
-2. Zip'i aç. chrome://extensions > sağ üstte "Geliştirici modu"nu aç > "Paketlenmemiş öğe yükle" > rota-extension klasörünü seç.
-3. youtube.com'u aç ya da yenile. Niyetini yaz.
-4. İLK SEFERDE: Sol alttaki panelde "Dil modeli indiriliyor: %..." yazar. Model (yaklaşık 120 MB) bir kez Hugging Face'ten iner,
+1. Eski Rota eklentisi yüklüyse chrome://extensions (veya opera://extensions) sayfasından kaldır ya da Yenile (↻) butonuna bas.
+2. Sağ üstte "Geliştirici modu"nu aç > "Paketlenmemiş öğe yükle" > rota-extension klasörünü seç.
+3. youtube.com'u aç ya da yenile. Niyetini yaz (veya "Keşif modu (serbest)" seç).
+4. İLK SEFERDE: Panelde "Dil modeli indiriliyor: %..." ve ilerleme çubuğu görünür. Model (~120 MB) bir kez Hugging Face'ten iner,
    sonra tarayıcı önbelleğinde kalır. "Dil modeli (SBERT): hazır" yazısını görmeden demoya başlama.
-   Sunumdan önce mutlaka bir kez açıp indirmeyi bitir.
 
-NASIL ÇALIŞIR
-- Model: paraphrase-multilingual-MiniLM-L12-v2 (Sentence-BERT ailesi, 50 dil, Türkçe dahil). Transformers.js + ONNX Runtime
-  ile tarayıcının içinde çalışır. Hiçbir metin bilgisayardan dışarı gönderilmez.
-- Niyetin ve her videonun başlığı (ve kanal + açıklamanın başı) 384 boyutlu birer anlam vektörüne çevrilir.
-- Uyum = iki vektör arasındaki kosinüs benzerliği. Kosinüs 0,05 ve altı %0, 0,60 ve üstü %100 olarak ölçeklenir.
-- Kelime eşleştirmesi yedek olarak çalışır; uyum, ikisinden yüksek olanıdır.
-- Uyum, eşiğin (varsayılan %30) altındaysa video "rota dışı" sayılır. Art arda "Uyar" kadar rota dışı video izlenince uyarı gelir.
-- Daha önce %60 üstü uyumlu video izlendiyse sapma "ulaşıp kayma", izlenmediyse "hiç ulaşamama" olarak adlandırılır.
-- Paneldeki bir videonun üstüne gelince anlam skoru, kosinüs değeri ve kelime skoru görünür.
+ÖNE ÇIKAN ÖZELLİKLER (v2.2)
+- Cihaz içi çok dilli SBERT (paraphrase-multilingual-MiniLM-L12-v2, 8-bit ONNX + WebAssembly): Hiçbir metin cihazdan çıkmaz.
+- Canlı Öneri Radarı: YouTube önerilen videolarını tıklamadan önce yerel SBERT ile puanlar (%92 Rotada / %8 Rota dışı).
+- SwitchTube Odak Kalkanı: Tek tıkla dikkat dağıtan öneri akışını ve Shorts raflarını yumuşakça bulanıklaştırır (fareyle üzerine gelince netleşir).
+- Canlı Telemetri: Eğim (↗ Yaklaşıyor / ↘ Uzaklaşıyor), Hedef durumu (≥%60) ve oturum süresi; video satırına tıklayınca SBERT kosinüs & ms açıklaması.
+- Kişisel Eşik Öğrenme: Art arda "Bilinçli devam" seçildiğinde kişisel eşik uyarlama önerisi sunar.
+- Pilot & KVKK Çekmecesi + Türkçe SAS-SV: Oturum sonu etiketi, isteğe bağlı 10 maddelik Türkçe SAS-SV (Noyan vd., 2015) öz-farkındalık testi,
+  başlıksız/anonim JSON dışa aktarımı ve Yeşilay YEDAM (115) yönlendirmesi.
+- Kısayol: Alt+R ile paneli hızla küçültüp açabilirsin.
 
-PANEL AYARLARI
-- Eşik: %20 / %30 / %40. Her şey rotada görünüyorsa eşiği yükselt, alakalı videolar rota dışı görünüyorsa düşür.
-- Uyar: kaç rota dışı videodan sonra uyarı gelsin (2, 3, 4).
-- Yeni niyet: oturumu sıfırlar.
-
-CANLI DEMO
-1. Niyet: "mercimek çorbası tarifi" (ya da "elektronik").
-2. Bir tarif videosu aç: mavi nokta. İngilizce bir tarif videosu da (ör. "lentil soup recipe") artık rotada sayılır.
-3. Alakasız iki video aç: turuncu noktalar, ardından "Rotadan çıktın" uyarısı.
-4. "Rotaya dön": YouTube niyetinle arama yapar.
+CANLI DEMO AKIŞI
+1. Niyet: "elektronik projeleri" (veya "mercimek çorbası tarifi").
+2. Öneri Radarı açıkken sağdaki önerilerin tıklamadan önce puanlandığını göster; Odak Kalkanı'nı aç/kapat.
+3. Alakalı İngilizce/Türkçe bir video aç (mavi nokta, %90-100); satıra tıklayıp kosinüs & ms detayını göster.
+4. Alakasız iki video aç: turuncu noktalar ve "Rotadan çıktın" kartı (Ulaşıp kayma / Hiç ulaşamama).
+5. Pilot çekmecesinden (📊) anonim JSON dışa aktarımını ve Türkçe SAS-SV / YEDAM 115 yönlendirmesini göster.
