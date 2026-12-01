@@ -22,6 +22,7 @@ All deliverables are provided in **PDF format** for instant in-browser viewing o
 | 4 | Model Refinement & Test Submission | 7 pp. | [Rota - Model Refinement and Test Submission.pdf](assignments/Rota%20-%20Model%20Refinement%20and%20Test%20Submission.pdf) |
 | 5 | Deployment Documentation | 5 pp. | [Rota - Deployment.pdf](assignments/Rota%20-%20Deployment.pdf) |
 | 6 | Final Capstone Presentation | 10 slides | [Rota - Capstone Sunumu.pdf](assignments/Rota%20-%20Capstone%20Sunumu.pdf) |
+| 7 | Presentation & Live Demo Video | 6:30 (1080p) | [Rota - Capstone Sunum ve Demo.mp4](assignments/Rota%20-%20Capstone%20Sunum%20ve%20Demo.mp4) |
 
 ### Deployed Prototype (`rota-extension/`)
 
