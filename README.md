@@ -22,11 +22,16 @@ All deliverables are provided in **PDF format** for instant in-browser viewing o
 | 4 | Model Refinement & Test Submission | 7 pp. | [Rota - Model Refinement and Test Submission.pdf](assignments/Rota%20-%20Model%20Refinement%20and%20Test%20Submission.pdf) |
 | 5 | Deployment Documentation | 5 pp. | [Rota - Deployment.pdf](assignments/Rota%20-%20Deployment.pdf) |
 | 6 | Final Capstone Presentation | 10 slides | [Rota - Capstone Sunumu.pdf](assignments/Rota%20-%20Capstone%20Sunumu.pdf) |
-| 7 | Presentation & Live Demo Video | 6:30 (1080p) | [Rota - Capstone Sunum ve Demo.mp4](assignments/Rota%20-%20Capstone%20Sunum%20ve%20Demo.mp4) |
+
+### Presentation & Live Demo Video (`Rota - Capstone Sunum ve Demo/`)
+
+Watch the full 10-slide presentation and live YouTube demonstration of **Rota v2.2.2** (`06:30`, `1920×1080 Full HD`):
+
+- [Rota - Capstone Sunum ve Demo.mp4](Rota%20-%20Capstone%20Sunum%20ve%20Demo/Rota%20-%20Capstone%20Sunum%20ve%20Demo.mp4)
 
 ### Deployed Prototype (`rota-extension/`)
 
-The Chrome extension (Manifest V3) running `Xenova/paraphrase-multilingual-MiniLM-L12-v2` (8-bit quantized ONNX via Transformers.js + ONNX Runtime Web) locally in the browser lives in [`rota-extension/`](rota-extension/). See [`rota-extension/README.md`](rota-extension/README.md) and [`rota-extension/KURULUM.txt`](rota-extension/KURULUM.txt) for full installation and demo instructions.
+The Chrome / Opera extension (**Rota v2.2.2**, Manifest V3) running `Xenova/paraphrase-multilingual-MiniLM-L12-v2` (8-bit quantized ONNX via Transformers.js + ONNX Runtime Web) locally in the browser lives in [`rota-extension/`](rota-extension/). See [`rota-extension/README.md`](rota-extension/README.md) and [`rota-extension/KURULUM.txt`](rota-extension/KURULUM.txt) for full installation and demo instructions.
 
 ---
 

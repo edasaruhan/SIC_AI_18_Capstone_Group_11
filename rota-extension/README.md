@@ -1,4 +1,4 @@
-# Rota (Chrome / Opera Extension — v2.2)
+# Rota (Chrome / Opera Extension — v2.2.2)
 
 **Rota notices when you drift away from the reason you opened YouTube, and offers you a way back.**
 
@@ -6,7 +6,7 @@ Built by **Group 11** (**Özgür Katıkol**, **Asya Güney**, **Deniz Baran Kara
 
 ## Features
 
-- **Intention Prompt & Explore Mode.** A one-line prompt when YouTube opens, quick-pick chips, and an explicit *Keşif modu* (Explore mode, inspired by Lukoff et al., 2023) that turns drift alerts off for legitimate open browsing.
+- **Intention Prompt & Explore Mode.** A one-line prompt whenever you open a fresh YouTube visit (resets cleanly when closing and reopening YouTube while staying uninterrupted within an active tab), quick-pick chips, and an explicit *Keşif modu* (Explore mode, inspired by Lukoff et al., 2023) that turns drift alerts off for legitimate open browsing.
 - **On-Device Semantic Matching (SBERT).** Runs `Xenova/paraphrase-multilingual-MiniLM-L12-v2` (8-bit quantized ONNX, 50 languages including Turkish) locally via Transformers.js 3.7.6 and ONNX Runtime Web (WebAssembly) inside a Manifest V3 offscreen document — zero cloud calls, zero raw titles leave the computer.
 - **Live Recommendation Radar (*Öneri radarı*).** Scores recommended YouTube videos in the sidebar before you click them (`%92 Rotada` / `%8 Rota dışı`), toggleable on/off.
 - **Optional SwitchTube Focus Shield (*Odak kalkanı*).** Gently blurs distracting recommendation feeds and Shorts shelves (unblurring smoothly on hover — never coercive).
@@ -20,7 +20,7 @@ Built by **Group 11** (**Özgür Katıkol**, **Asya Güney**, **Deniz Baran Kara
 1. Open `chrome://extensions` (or `opera://extensions`).
 2. Turn on **Developer mode** (top right).
 3. Click **Load unpacked** and select this `rota-extension/` folder.
-4. Open or reload `youtube.com` and enter your intention. Wait for the one-time ~120 MB language model download to reach **"Dil modeli (SBERT): hazır"**.
+4. Open or reload `youtube.com` and enter your intention. Wait for the one-time ~120 MB language model download to reach **"SBERT hazır"**.
 
 ## Project Structure
 
