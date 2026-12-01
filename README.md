@@ -21,7 +21,7 @@ All deliverables are provided in **PDF format** for instant in-browser viewing o
 | 3 | Data Preparation, Feature Engineering & Model Exploration | 7 pp. | [Rota - Data Preparation, Feature Engineering & Model Exploration.pdf](assignments/Rota%20-%20Data%20Preparation,%20Feature%20Engineering%20&%20Model%20Exploration.pdf) |
 | 4 | Model Refinement & Test Submission | 7 pp. | [Rota - Model Refinement and Test Submission.pdf](assignments/Rota%20-%20Model%20Refinement%20and%20Test%20Submission.pdf) |
 | 5 | Deployment Documentation | 5 pp. | [Rota - Deployment.pdf](assignments/Rota%20-%20Deployment.pdf) |
-| 6 | Final Capstone Presentation | 8 slides | [Rota - Capstone Sunumu.pdf](assignments/Rota%20-%20Capstone%20Sunumu.pdf) |
+| 6 | Final Capstone Presentation | 10 slides | [Rota - Capstone Sunumu.pdf](assignments/Rota%20-%20Capstone%20Sunumu.pdf) |
 
 ### Deployed Prototype (`rota-extension/`)
 
@@ -35,7 +35,7 @@ The Chrome extension (Manifest V3) running `Xenova/paraphrase-multilingual-MiniL
 2. Open `chrome://extensions` (or `opera://extensions`).
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and select the `rota-extension/` folder.
-5. Open or reload `youtube.com` and enter your intention. Wait for the one-time ~120 MB language model download to reach **"Dil modeli (SBERT): hazır"**.
+5. Open or reload `youtube.com` and enter your intention. Wait for the one-time ~120 MB language model download to reach **"SBERT hazır"**.
 
 ---
 
